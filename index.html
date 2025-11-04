@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kal Pinheiro Som e Eventos — Aluguel de Som para Festas</title>
+  <meta name="description" content="Aluguel de equipamentos de som, luzes and estrutura para festas e eventos — São Paulo (Zona Leste). Peça orçamento pelo WhatsApp.">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0b0d;
+      --card:#0f1113;
+      --muted:#9aa0a6;
+      --accent:#25D366;
+      --neon:rgba(37,211,102,0.12);
+      --glass:rgba(255,255,255,0.03);
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Arial;background:linear-gradient(180deg,#050506 0%, #0b0b0d 100%);color:#e6eef3}
+    .wrap{max-width:var(--maxw);margin:0 auto;padding:28px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:6px 0}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:64px;height:64;border-radius:10px;background:linear-gradient(135deg,rgba(0,0,0,0.3),rgba(255,255,255,0.02));display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--accent);font-size:20px;box-shadow:0 6px 20px rgba(37,211,102,0.06)}
+    h1{font-size:20px;margin:0}
+    .sub{color:var(--muted);font-size:13px}
+    nav{display:flex;gap:12px;align-items:center}
+    .btn{background:var(--accent);color:#04120a;padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:700;box-shadow:0 8px 30px rgba(37,211,102,0.12)}
+    .outline{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 10px;border-radius:8px;text-decoration:none;color:var(--muted);font-weight:600}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:24px;align-items:center;margin:18px 0}
+    .hero .art{background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));height:320px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--muted);font-weight:700}
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:22px;border-radius:12px;box-shadow:0 8px 40px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.02)}
+    .section{margin:28px 0}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+    .item{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:10px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,0.6);display:flex;flex-direction:column;border:1px solid rgba(255,255,255,0.02)}
+    .item .img{height:160px;background:linear-gradient(90deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--muted)}
+    .item .info{padding:12px}
+    .item h3{margin:0 0 6px;font-size:16px}
+    .price{font-weight:800;color:var(--accent);margin-bottom:8px}
+    .item p{margin:0 0 12px;color:var(--muted);font-size:13px}
+    .item .actions{margin-top:auto;padding:12px;background:transparent;display:flex;gap:8px}
+    .tags{display:flex;gap:10px;flex-wrap:wrap}
+    .tag{background:linear-gradient(90deg, rgba(37,211,102,0.06), rgba(37,211,102,0.02));padding:8px 10px;border-radius:999px;font-size:13px;color:var(--accent)}
+    footer{margin:28px 0;padding-top:18px;border-top:1px solid rgba(255,255,255,0.03);color:var(--muted);font-size:14px}
+    .footer-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+    .whatsapp-float{position:fixed;right:18px;bottom:18px;z-index:999}
+    .whatsapp-float a{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:999px;background:var(--accent);color:#04120a;text-decoration:none;font-weight:700;box-shadow:0 12px 40px rgba(37,211,102,0.14)}
+    .modal{position:fixed;left:0;top:0;width:100%;height:100%;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);z-index:1200}
+    .modal.open{display:flex}
+    .modal-card{background:linear-gradient(180deg,#0b0b0d,#0f1113);padding:20px;border-radius:12px;max-width:520px;width:94%;box-shadow:0 20px 60px rgba(0,0,0,0.8);border:1px solid rgba(255,255,255,0.03)}
+    .qr-box{display:flex;flex-direction:column;align-items:center;gap:12px}
+    .copy-btn{background:#111;padding:10px 12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);cursor:pointer;color:var(--muted)}
+    .muted-btn{background:transparent;border:1px solid rgba(255,255,255,0.04);padding:8px 10px;border-radius:8px;color:var(--muted)}
+    @media (max-width:880px){.hero{grid-template-columns:1fr}.hero .art{height:220px}form{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" id="logoSVG">KP</div>
+        <div>
+          <h1>Kal Pinheiro Som e Eventos</h1>
+          <div class="sub">Aluguel de equipamentos de som, luzes e estrutura — São Paulo · Zona Leste</div>
+        </div>
+      </div>
+      <nav>
+        <a class="btn" href="https://wa.me/5511998166892?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20aluguel%20de%20som." target="_blank" rel="noopener">Peça orçamento</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="art">
+        <div style="text-align:center">
+          <div style="font-size:22px;font-weight:800">SOM PROFISSIONAL PARA FESTAS</div>
+          <div style="color:var(--muted);margin-top:8px">Caixas, mesa, luzes e montagem — som que faz sua festa vibrar.</div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h2>Equipamentos e pacotes para todos os eventos</h2>
+        <p class="sub">Traga potência e qualidade sonora para sua festa. Entrega, montagem e suporte técnico na Zona Leste de São Paulo.</p>
+
+        <div style="margin:16px 0" class="tags">
+          <div class="tag">Entrega e montagem</div>
+          <div class="tag">Técnico disponível</div>
+          <div class="tag">Descontos para pacotes</div>
+        </div>
+
+        <p style="margin-top:16px;color:var(--muted)">Peça orçamento rápido pelo WhatsApp — informe data, local e o que precisa.</p>
+
+        <a class="btn" href="https://wa.me/5511998166892?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20aluguel%20de%20som." target="_blank" rel="noopener">Pedir orçamento</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Equipamentos em destaque</h2>
+      <div class="grid">
+
+        <article class="item">
+          <div class="img">Mesa de Som</div>
+          <div class="info">
+            <h3>Mesa de Som — digital 12 canais</h3>
+            <div class="price">A partir de R$ 150,00 / dia</div>
+            <p>Controle profissional de canais, equalização e efeitos — ideal para DJs e bandas.</p>
+          </div>
+          <div class="actions">
+            <a class="outline" href="#" onclick="quickWhats('Mesa de Som — digital 12 canais')">Peça orçamento</a>
+            <a class="outline" href="#" onclick="addToWishlist('Mesa de Som')">Favoritar</a>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="img">Caixa de Som</div>
+          <div class="info">
+            <h3>Caixa Ativa — 15\" / 1000W</h3>
+            <div class="price">A partir de R$ 80,00 / dia</div>
+            <p>Potência e clareza para pistas de dança médias a grandes.</p>
+          </div>
+          <div class="actions">
+            <a class="outline" href="#" onclick="quickWhats('Caixa Ativa 15\\\" — 1000W')">Peça orçamento</a>
+            <a class="outline" href="#" onclick="addToWishlist('Caixa Ativa')">Favoritar</a>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="img">Microfones</div>
+          <div class="info">
+            <h3>Microfone Dinâmico / sem fio</h3>
+            <div class="price">A partir de R$ 25,00 / dia</div>
+            <p>Opção com e sem fio — ideal para apresentações e MCs.</p>
+          </div>
+          <div class="actions">
+            <a class="outline" href="#" onclick="quickWhats('Microfone Dinâmico — com ou sem fio')">Peça orçamento</a>
+            <a class="outline" href="#" onclick="addToWishlist('Microfone')">Favoritar</a>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="img">Pedestal</div>
+          <div class="info">
+            <h3>Pedestal / Suporte</h3>
+            <div class="price">A partir de R$ 10,00 / dia</div>
+            <p>Suportes para caixas e microfones, ajustáveis em altura.</p>
+          </div>
+          <div class="actions">
+            <a class="outline" href="#" onclick="quickWhats('Pedestal / Suporte')">Peça orçamento</a>
+            <a class="outline" href="#" onclick="addToWishlist('Pedestal')">Favoritar</a>
+          </div>
+        </article>
+
+        <article class="item">
+          <div class="img">Luzes</div>
+          <div class="info">
+            <h3>Luzes LED / Efeito</h3>
+            <div class="price">A partir de R$ 60,00 / dia</div>
+            <p>Iluminação dinâmica para pista de dança — LEDs, strobes e efeitos.</p>
+          </div>
+          <div class="actions">
+            <a class="outline" href="#" onclick="quickWhats('Luzes LED / Efeito')">Peça orçamento</a>
+            <a class="outline" href="#" onclick="addToWishlist('Luzes')">Favoritar</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Solicitar orçamento / Contato</h2>
+      <p class="sub">Preencha as informações abaixo e abriremos uma conversa no WhatsApp com sua solicitação já formatada.</p>
+      <form id="quoteForm" onsubmit="handleQuote(event)" style="margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <input name="name" required placeholder="Seu nome" style="padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#e6eef3">
+        <input name="phone" placeholder="Telefone (opcional)" style="padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#e6eef3">
+        <input name="date" type="date" style="padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#e6eef3">
+        <input name="quantity" placeholder="Quantidade / Observações" inputmode="numeric" style="padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#e6eef3">
+        <textarea name="notes" placeholder="Detalhes do evento (local, horários, observações)" style="grid-column:1/-1;padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#e6eef3" rows="4"></textarea>
+        <div style="grid-column:1/-1;display:flex;gap:10px;justify-content:flex-end">
+          <button type="submit" class="btn">Abrir no WhatsApp</button>
+        </div>
+      </form>
+    </section>
+
+    <footer>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div><strong>Kal Pinheiro Som e Eventos</strong></div>
+          <div style="color:var(--muted)">Atendimento: São Paulo — Zona Leste</div>
+          <div style="color:var(--muted)">WhatsApp: <a href="https://wa.me/5511998166892" target="_blank" rel="noopener" style="color:var(--accent)">(11) 99816-6892</a></div>
+        </div>
+
+        <div class="footer-actions">
+          <a class="btn" href="https://wa.me/5511998166892?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20para%20aluguel%20de%20som." target="_blank" rel="noopener">Falar no WhatsApp</a>
+
+          <button class="btn" id="openSchedule">Agendar Retirada / Entrega</button>
+
+          <button class="btn" id="openPix">Pagar com Pix</button>
+        </div>
+
+        <div style="color:var(--muted);font-size:13px">© Kal Pinheiro Som e Eventos — Aluguel de som e estrutura</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Modals -->
+  <div id="modalSchedule" class="modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="scheduleTitle">
+      <h3 id="scheduleTitle">Agendar Retirada / Entrega</h3>
+      <form id="scheduleForm" style="display:grid;gap:8px;margin-top:8px">
+        <input name="name" required placeholder="Seu nome" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#e6eef3">
+        <input name="date" type="date" required style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#e6eef3">
+        <input name="time" type="time" required style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#e6eef3">
+        <input name="address" placeholder="Endereço (rua, número, bairro)" required style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#e6eef3">
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px">
+          <button type="button" class="muted-btn" id="cancelSchedule">Cancelar</button>
+          <button type="submit" class="btn">Enviar para WhatsApp</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modalPix" class="modal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="pixTitle">
+      <h3 id="pixTitle">Pagar com Pix</h3>
+      <div class="qr-box" style="margin-top:8px">
+        <img id="pixQR" alt="QR Code Pix" style="width:260px;height:260px;border-radius:12px;background:#071013;border:8px solid #071013;box-shadow:0 10px 30px rgba(0,0,0,0.8)">
+        <div style="text-align:center">
+          <div style="font-weight:800;color:var(--accent)">Kal Pinheiro - Aluguel de Som</div>
+          <div style="color:var(--muted);font-size:13px">Chave Pix (CPF): <span id="pixKey">277.932.968-85</span></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:8px">
+          <button class="copy-btn" id="copyPix">Copiar chave Pix</button>
+          <a id="downloadQR" class="muted-btn" href="#" download="pix-qr.png">Baixar QR</a>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px">
+          <button class="muted-btn" id="closePix">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="whatsapp-float">
+    <a href="https://wa.me/5511998166892?text=Ol%C3%A1!%20Quero%20um%20or%C3%A7amento" target="_blank" rel="noopener">WhatsApp — Peça orçamento</a>
+  </div>
+
+  <script>
+    const WA_NUMBER = '5511998166892';
+    const PIX_KEY_RAW = '27793296885';
+    const PIX_KEY_FMT = '277.932.968-85';
+    const PIX_OWNER = 'Kal Pinheiro Som e Eventos';
+
+    function quickWhats(item){
+      const raw = `Olá! Gostaria de um orçamento para: ${item}.`;
+      window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(raw), '_blank');
+    }
+    function addToWishlist(item){ alert(item + ' adicionado aos favoritos (simulado).'); }
+
+    function handleQuote(e){
+      e.preventDefault();
+      const f = e.target;
+      const name = f.name.value || '---';
+      const phone = f.phone.value ? `Telefone: ${f.phone.value}` : '';
+      const date = f.date.value ? `Data: ${f.date.value}` : '';
+      const qty = f.quantity.value ? `Quantidade/Obs: ${f.quantity.value}` : '';
+      const notes = f.notes.value ? `Observações: ${f.notes.value}` : '';
+      const message = `Olá! Gostaria de um orçamento para aluguel de som. Nome: ${name}. ${phone} ${date} ${qty} ${notes}`;
+      window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(message), '_blank');
+    }
+
+    // Schedule modal
+    const openScheduleBtn = document.getElementById('openSchedule');
+    const modalSchedule = document.getElementById('modalSchedule');
+    const scheduleForm = document.getElementById('scheduleForm');
+    const cancelSchedule = document.getElementById('cancelSchedule');
+
+    openScheduleBtn.addEventListener('click', ()=> modalSchedule.classList.add('open'));
+    cancelSchedule.addEventListener('click', ()=> modalSchedule.classList.remove('open'));
+
+    scheduleForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      const fd = new FormData(scheduleForm);
+      const name = fd.get('name') || '---';
+      const date = fd.get('date') || '---';
+      const time = fd.get('time') || '---';
+      const address = fd.get('address') || '---';
+      const message = `Olá, gostaria de agendar uma entrega/retirada com a Kal Pinheiro Som e Eventos para o dia ${date} às ${time}. Endereço: ${address}. Meu nome é ${name}.`;
+      window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(message), '_blank');
+      modalSchedule.classList.remove('open');
+    });
+
+    // Pix modal
+    const openPixBtn = document.getElementById('openPix');
+    const modalPix = document.getElementById('modalPix');
+    const closePix = document.getElementById('closePix');
+    const pixQR = document.getElementById('pixQR');
+    const pixKeyEl = document.getElementById('pixKey');
+    const copyPix = document.getElementById('copyPix');
+    const downloadQR = document.getElementById('downloadQR');
+
+    pixKeyEl.textContent = PIX_KEY_FMT;
+
+    openPixBtn.addEventListener('click', ()=> {
+      const qrText = `PIX|KEY:${PIX_KEY_RAW}|OWNER:${PIX_OWNER}`;
+      const color = '37,211,102';
+      const size = '500x500';
+      const src = 'https://api.qrserver.com/v1/create-qr-code/?size=' + size + '&data=' + encodeURIComponent(qrText) + '&color=' + color;
+      pixQR.src = src;
+      downloadQR.href = src;
+      modalPix.classList.add('open');
+    });
+
+    closePix.addEventListener('click', ()=> modalPix.classList.remove('open'));
+
+    copyPix.addEventListener('click', async ()=> {
+      try {
+        await navigator.clipboard.writeText(PIX_KEY_RAW);
+        copyPix.textContent = 'Chave copiada!';
+        setTimeout(()=> copyPix.textContent = 'Copiar chave Pix', 2000);
+      } catch(e) {
+        alert('Não foi possível copiar automaticamente. Copie manualmente: ' + PIX_KEY_FMT);
+      }
+    });
+
+    window.addEventListener('keydown', function(e){
+      if(e.key === 'Escape'){
+        modalPix.classList.remove('open');
+        modalSchedule.classList.remove('open');
+      }
+    });
+
+    document.getElementById('logoSVG').textContent = 'KP';
+  </script>
+</body>
+</html>
